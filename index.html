@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jenny's Treats 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF6EB4;
+    --hot-pink: #FF1493;
+    --blush: #FFB6C1;
+    --lavender: #E8B4FF;
+    --purple: #C77DFF;
+    --mint: #B5EAD7;
+    --peach: #FFDAB9;
+    --yellow: #FFF0A0;
+    --cream: #FFF9F5;
+    --dark: #3D1A47;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── CONFETTI BG ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(255,110,180,0.12) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(199,125,255,0.12) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(181,234,215,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 3px solid transparent;
+    border-image: linear-gradient(90deg, var(--pink), var(--lavender), var(--mint)) 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    box-shadow: 0 4px 20px rgba(255,110,180,0.15);
+  }
+
+  .logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    background: linear-gradient(135deg, var(--hot-pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links button {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 10px 22px;
+    border: 2.5px solid transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: transparent;
+    color: var(--dark);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links button:hover,
+  .nav-links button.active {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,110,180,0.4);
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; position: relative; z-index: 1; }
+  .page.active { display: block; }
+
+  /* ── HERO BANNER (shared) ── */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+
+  .hero-emoji { font-size: 3.5rem; display: block; margin-bottom: 10px; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+  .hero h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    background: linear-gradient(135deg, var(--hot-pink), var(--purple), var(--mint));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: #888;
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    text-align: center;
+    margin: 10px 0 30px;
+    font-size: 1.4rem;
+    letter-spacing: 8px;
+  }
+
+  /* ── MENU PAGE ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px 60px;
+  }
+
+  .section-label {
+    text-align: center;
+    margin: 10px 30px 24px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--purple);
+  }
+
+  .card {
+    background: white;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 8px 32px rgba(255,110,180,0.1);
+    border: 2px solid transparent;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: var(--card-accent, linear-gradient(90deg, var(--pink), var(--lavender)));
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(255,110,180,0.22);
+    border-color: var(--blush);
+  }
+
+  .card-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .card-subtitle {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1.5px dashed var(--blush);
+  }
+
+  .price-row:last-child { border-bottom: none; }
+
+  .price-label { font-weight: 600; color: #666; font-size: 0.95rem; }
+  .price-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--hot-pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .note-bubble {
+    margin-top: 14px;
+    background: linear-gradient(135deg, var(--yellow), var(--peach));
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: #6b4c00;
+    font-weight: 600;
+  }
+
+  .flavor-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .flavor-tag {
+    background: linear-gradient(135deg, var(--blush), var(--lavender));
+    color: var(--dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 50px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── POLICY PAGE ── */
+  .policy-container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 30px 60px;
+    display: grid;
+    gap: 20px;
+  }
+
+  .policy-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: 0 6px 24px rgba(199,125,255,0.12);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: transform 0.3s;
+  }
+
+  .policy-card:hover { transform: translateX(6px); }
+
+  .policy-icon {
+    font-size: 2.4rem;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--blush), var(--lavender));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .policy-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: var(--dark);
+  }
+
+  .policy-text p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.65;
+    font-weight: 500;
+  }
+
+  /* ── HOW TO ORDER PAGE ── */
+  .order-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 30px 60px;
+  }
+
+  .steps {
+    display: grid;
+    gap: 20px;
+    counter-reset: step;
+  }
+
+  .step-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: 0 6px 24px rgba(255,110,180,0.1);
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .step-card:hover { transform: scale(1.015); box-shadow: 0 12px 40px rgba(255,110,180,0.2); }
+
+  .step-num {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    flex-shrink: 0;
+    width: 56px;
+    text-align: center;
+  }
+
+  .step-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+    color: var(--dark);
+  }
+
+  .step-content p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .treat-wish {
+    margin-top: 36px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border-radius: 24px;
+    padding: 36px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 12px 40px rgba(255,110,180,0.35);
+  }
+
+  .treat-wish h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+
+  .treat-wish p {
+    font-size: 1rem;
+    opacity: 0.9;
+    line-height: 1.7;
+  }
+
+  /* ── SPARKLES ── */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.4rem;
+    animation: floatUp 4s ease-in-out infinite;
+    z-index: 0;
+    opacity: 0.35;
+  }
+  @keyframes floatUp {
+    0%{transform:translateY(0) rotate(0deg); opacity:0.35}
+    50%{opacity:0.6}
+    100%{transform:translateY(-60px) rotate(20deg); opacity:0}
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: #bbb;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-top: 2px dashed var(--blush);
+    position: relative;
+    z-index: 1;
+  }
+
+  footer span {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating sparkles -->
+<div class="sparkle" style="left:5%;top:30%;animation-delay:0s">✨</div>
+<div class="sparkle" style="left:92%;top:50%;animation-delay:1.2s">🌸</div>
+<div class="sparkle" style="left:15%;top:70%;animation-delay:0.6s">💫</div>
+<div class="sparkle" style="left:80%;top:20%;animation-delay:1.8s">🎀</div>
+<div class="sparkle" style="left:50%;top:85%;animation-delay:0.3s">✨</div>
+
+<nav>
+  <div class="logo">Jenny's Treats 🎀</div>
+  <ul class="nav-links">
+    <li><button onclick="showPage('menu')" id="btn-menu" class="active">🍫 Menu</button></li>
+    <li><button onclick="showPage('policy')" id="btn-policy">📋 Policies</button></li>
+    <li><button onclick="showPage('order')" id="btn-order">💌 How to Order</button></li>
+  </ul>
+</nav>
+
+<!-- ══════════ MENU PAGE ══════════ -->
+<div class="page active" id="page-menu">
+  <div class="hero">
+    <span class="hero-emoji">🍬</span>
+    <h1>Our Sweet Menu</h1>
+    <p>Handcrafted with love — made to order, just for you 💕</p>
+  </div>
+  <div class="divider">🎀 ✦ 🎀</div>
+
+  <p class="section-label">✨ Dipped Treats</p>
+  <div class="menu-grid">
+
+    <div class="card" style="--card-accent: linear-gradient(90deg,#FF6EB4,#FFB6C1)">
+      <div class="card-icon">🍪</div>
+      <div class="card-title">Dipped Oreos</div>
+      <div class="card-subtitle">Basic</div>
+      <div class="price-row">
+        <span class="price-label">Dozen (12)</span>
+        <span class="price-tag">$20</span>
+      </div>
+      <div class="note-bubble">🎨 Price varies on design</div>
+    </div>
+
+    <div class="card" style="--card-accent: linear-gradient(90deg,#FFB6C1,#E8B4FF)">
+      <div class="card-icon">🌾</div>
+      <div class="card-title">Rice Krispies</div>
+      <div class="card-subtitle">Basic</div>
+      <div class="price-row">
+        <span class="price-label">Dozen (12)</span>
+        <span class="price-tag">$20</span>
+      </div>
+      <div class="note-bubble">🎨 Price varies on design</div>
+    </div>
+
+    <div class="card" style="--card-accent: linear-gradient(90deg,#E8B4FF,#C77DFF)">
+      <div class="card-icon">🥨</div>
+      <div class="card-title">Pretzel Rods</div>
+      <div class="card-subtitle">Basic</div>
+      <div class="price-row">
+        <span class="price-label">Dozen (12)</span>
+        <span class="price-tag">$20</span>
+      </div>
+      <div class="note-bubble">🎨 Price varies on design</div>
+    </div>
+
+    <div class="card" style="--card-accent: linear-gradient(90deg,#B5EAD7,#FFF0A0)">
+      <div class="card-icon">🫓</div>
+      <div class="card-title">Wafers</div>
+      <div class="card-subtitle">Basic</div>
+      <div class="price-row">
+        <span class="price-label">Dozen (12)</span>
+        <span class="price-tag">$18</span>
+      </div>
+      <div class="note-bubble">🎨 Price varies on design</div>
+    </div>
+
+  </div>
+
+  <p class="section-label">🧁 Baked Goods</p>
+  <div class="menu-grid">
+
+    <div class="card" style="--card-accent: linear-gradient(90deg,#FF6EB4,#C77DFF)">
+      <div class="card-icon">🍮</div>
+      <div class="card-title">Mini Chocofians</div>
+      <div class="card-subtitle">Basic</div>
+      <div class="price-row">
+        <span class="price-label">Dozen (12)</span>
+        <span class="price-tag">$25</span>
+      </div>
+      <div class="price-row">
+        <span class="price-label">With Strawberries</span>
+        <span class="price-tag">$35</span>
+      </div>
+      <div class="note-bubble">🎨 Price varies on design</div>
+      <div class="flavor-tags">
+        <span class="flavor-tag">🍫 Chocolate</span>
+        <span class="flavor-tag">🍦 Vanilla</span>
+        <span class="flavor-tag">❤️ Red Velvet</span>
+        <span class="flavor-tag">🎉 Funfetti</span>
+        <span class="flavor-tag">🍓 Strawberry</span>
+      </div>
+    </div>
+
+    <div class="card" style="--card-accent: linear-gradient(90deg,#FFDAB9,#FF6EB4)">
+      <div class="card-icon">🍡</div>
+      <div class="card-title">Cake Pops</div>
+      <div class="card-subtitle">Basic</div>
+      <div class="price-row">
+        <span class="price-label">Dozen (12)</span>
+        <span class="price-tag">$25</span>
+      </div>
+      <div class="note-bubble">🎨 Price varies on design</div>
+      <div class="flavor-tags">
+        <span class="flavor-tag">🍫 Chocolate</span>
+        <span class="flavor-tag">🍦 Vanilla</span>
+        <span class="flavor-tag">❤️ Red Velvet</span>
+        <span class="flavor-tag">🎉 Funfetti</span>
+        <span class="flavor-tag">🍓 Strawberry</span>
+      </div>
+    </div>
+
+    <div class="card" style="--card-accent: linear-gradient(90deg,#E8B4FF,#FFB6C1)">
+      <div class="card-icon">🍰</div>
+      <div class="card-title">Cakesicles</div>
+      <div class="card-subtitle">Basic</div>
+      <div class="price-row">
+        <span class="price-label">Dozen (12)</span>
+        <span class="price-tag">$35</span>
+      </div>
+      <div class="note-bubble">🎨 Price varies on design</div>
+      <div class="flavor-tags">
+        <span class="flavor-tag">🍫 Chocolate</span>
+        <span class="flavor-tag">🍦 Vanilla</span>
+        <span class="flavor-tag">❤️ Red Velvet</span>
+        <span class="flavor-tag">🎉 Funfetti</span>
+        <span class="flavor-tag">🍓 Strawberry</span>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="section-label">🎂 Cakes & Extras</p>
+  <div class="menu-grid" style="max-width:760px">
+    <div class="card" style="--card-accent: linear-gradient(90deg,#FFF0A0,#B5EAD7)">
+      <div class="card-icon">🎂</div>
+      <div class="card-title">Classic w/ Cream Cheese Frosting</div>
+      <div class="card-subtitle">Cinnamon Milk</div>
+      <div class="price-row">
+        <span class="price-label">Singles</span>
+        <span class="price-tag">$5</span>
+      </div>
+      <div class="price-row">
+        <span class="price-label">6-pack</span>
+        <span class="price-tag">BDS pricing</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ POLICY PAGE ══════════ -->
+<div class="page" id="page-policy">
+  <div class="hero">
+    <span class="hero-emoji">📋</span>
+    <h1>Our Policies</h1>
+    <p>A few sweet rules to keep things smooth 🌸</p>
+  </div>
+  <div class="divider">🎀 ✦ 🎀</div>
+
+  <div class="policy-container">
+
+    <div class="policy-card">
+      <div class="policy-icon">📅</div>
+      <div class="policy-text">
+        <h3>Advance Orders</h3>
+        <p>All orders must be placed <strong>1 month in advance</strong>. This ensures your treats are crafted with all the love and care they deserve!</p>
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">💰</div>
+      <div class="policy-text">
+        <h3>Deposit Required</h3>
+        <p>A <strong>50% non-refundable deposit</strong> is required to secure your order date. No deposit = no order. This holds your spot so we can start planning your treats!</p>
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">⏰</div>
+      <div class="policy-text">
+        <h3>Pick-Up Grace Period</h3>
+        <p>For pick-up orders, there is a <strong>15-minute grace period</strong> after your scheduled pick-up time. After that, your order will be placed outside the designated pick-up location as a <strong>contactless pick-up</strong>.</p>
+      </div>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-icon">🚗</div>
+      <div class="policy-text">
+        <h3>Pick-Up Only</h3>
+        <p>At this time, we offer <strong>contactless pick-up only</strong>. You'll be given the designated pick-up location once your order is confirmed.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ HOW TO ORDER PAGE ══════════ -->
+<div class="page" id="page-order">
+  <div class="hero">
+    <span class="hero-emoji">💌</span>
+    <h1>How to Order</h1>
+    <p>Ordering is easy — let's get your treats started! 🎉</p>
+  </div>
+  <div class="divider">🎀 ✦ 🎀</div>
+
+  <div class="order-container">
+    <div class="steps">
+
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Send Us a Message 💬</h3>
+          <p>Reach out with your <strong>name, phone number, event date,</strong> and how many dozens you'd like. The more details, the better!</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Share Your Inspo 🌸</h3>
+          <p>Send us an <strong>inspiration photo</strong> so we can understand your vision. A quote will be given based on the design you'd like.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Budget-Friendly? Let Us Know! 💕</h3>
+          <p>If you're on a <strong>budget</strong>, just let us know and we'll do our best to find options that work for you. We want everyone to enjoy our treats!</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Get Your Quote ✨</h3>
+          <p>Once we review your order details and design inspiration, we'll send over a <strong>custom quote</strong> with everything you need to know.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Secure with a Deposit 🔒</h3>
+          <p>Pay your <strong>50% non-refundable deposit</strong> to lock in your order date. No order is confirmed without it — so don't wait!</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="treat-wish">
+      <h3>🎀 Treat Wish List</h3>
+      <p>Not ready to order yet? No worries! Send us your <strong>treat wish list</strong> and we'll keep it in mind. Let us know what you're dreaming of and we can tell you what we can offer! 💕</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Made with 💕 by <span>Jenny's Treats</span> — Sweetness in every bite 🍬
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.getElementById('btn-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
